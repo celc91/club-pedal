@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Acceso a miembros · Club Pedal</title>
+  <meta name="description" content="Entra a tu área de miembros de Club Pedal con un enlace mágico enviado a tu correo.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f6f0e6">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header" data-header>
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="Club Pedal, inicio">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="6" cy="17" r="3.2"/><circle cx="18" cy="17" r="3.2"/>
+            <path d="M6 17l3-6h4l3 6M9.5 11h4M11 11l-1 6"/>
+          </svg>
+        </span>
+        <span>club pedal</span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" data-nav aria-label="Navegación principal">
+        <ul>
+          <li><a href="sobre-mi.html">Mi historia</a></li>
+          <li><a href="programa.html">Programa</a></li>
+          <li><a href="membresia.html">Membresía</a></li>
+          <li><a href="blog/index.html">Blog</a></li>
+        </ul>
+        <a class="btn btn-primary btn-sm nav-cta" href="plan-7-dias.html">Plan gratis</a>
+      </nav>
+
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menú">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="section" style="min-height:70vh; display:grid; place-items:center;">
+      <div class="wrap" style="max-width:460px;">
+        <div class="lead-panel">
+          <h1 class="display-2" style="margin:0 0 .6rem;">Entra con tu correo.</h1>
+          <p class="meta"><span>Área de miembros</span><span>Enlace mágico</span></p>
+          <p class="small muted" style="margin-bottom:1.4rem;">Te enviamos un enlace mágico. No necesitas contraseña. Si aún no tienes acceso, primero compra el programa o únete a la membresía.</p>
+
+          <form id="login-form" novalidate>
+            <div class="field">
+              <label for="login-email">Correo</label>
+              <input id="login-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="tu@correo.com" required>
+            </div>
+            <button class="btn btn-primary btn-block" type="submit">Enviarme el enlace</button>
+            <p class="form-status" id="login-status" role="status"></p>
+          </form>
+
+          <div id="login-success" class="success-panel" hidden tabindex="-1">
+            <h2 class="display-3">Revisa tu correo</h2>
+            <p>Enviamos un enlace de acceso a <strong id="login-email-echo"></strong>. Caduca en 60 minutos.</p>
+            <button class="btn btn-ghost btn-sm" type="button" id="login-again">Usar otro correo</button>
+          </div>
+
+          <hr style="border:0;border-top:1px solid var(--line);margin:1.4rem 0;">
+          <p class="tiny muted">El área de miembros se activa en la fase 2. Mientras tanto, el acceso queda pendiente de configuración de Supabase. Más detalles en el README del proyecto.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-bottom" style="border-top:0;padding-top:0;">
+      <span>© <span data-year>2026</span> Club Pedal.</span>
+      <span><a href="privacidad.html" style="color:inherit;">Privacidad</a> · <a href="terminos.html" style="color:inherit;">Términos</a></span>
+    </div>
+  </footer>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script>
+    (function () {
+      "use strict";
+      var cfg = window.APP_CONFIG || {};
+      var form = document.getElementById("login-form");
+      var status = document.getElementById("login-status");
+      var success = document.getElementById("login-success");
+      var echo = document.getElementById("login-email-echo");
+      var again = document.getElementById("login-again");
+
+      function show(message, type) {
+        status.textContent = message;
+        status.className = "form-status" + (type ? " is-" + type : "");
+      }
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var email = document.getElementById("login-email").value.trim().toLowerCase();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+          return show("Revisa tu correo: parece incompleto.", "error");
+        }
+
+        if (!cfg.supabaseUrl || !cfg.supabaseAnonKey) {
+          return show("El área de miembros aún no está activa. Configura Supabase en assets/js/config.js.", "error");
+        }
+
+        var button = form.querySelector("button[type=submit]");
+        button.disabled = true;
+        button.textContent = "Enviando…";
+        show("");
+
+        fetch(cfg.supabaseUrl.replace(/\/$/, "") + "/auth/v1/otp", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            apikey: cfg.supabaseAnonKey,
+            Authorization: "Bearer " + cfg.supabaseAnonKey,
+          },
+          body: JSON.stringify({ email: email, create_user: true }),
+        })
+          .then(function (res) {
+            if (!res.ok) throw new Error("otp");
+            echo.textContent = email;
+            form.hidden = true;
+            success.hidden = false;
+            success.focus({ preventScroll: true });
+          })
+          .catch(function () {
+            show("No pudimos enviar el enlace. Intenta de nuevo en un momento.", "error");
+          })
+          .finally(function () {
+            button.disabled = false;
+            button.textContent = "Enviarme el enlace";
+          });
+      });
+
+      again.addEventListener("click", function () {
+        success.hidden = true;
+        form.hidden = false;
+        document.getElementById("login-email").focus();
+      });
+    })();
+  </script>
+</body>
+</html>

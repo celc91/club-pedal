@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plan de 7 días gratis · Club Pedal</title>
+  <meta name="description" content="Recibe 3 rutinas de bicicleta estática de 20 minutos, el calendario de la semana y la guía de intensidad. Gratis y sin tarjeta.">
+  <meta name="theme-color" content="#f6f0e6">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header" data-header>
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="Club Pedal, inicio">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="6" cy="17" r="3.2"/><circle cx="18" cy="17" r="3.2"/>
+            <path d="M6 17l3-6h4l3 6M9.5 11h4M11 11l-1 6"/>
+          </svg>
+        </span>
+        <span>club pedal</span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" data-nav aria-label="Navegación principal">
+        <ul>
+          <li><a href="sobre-mi.html">Mi historia</a></li>
+          <li><a href="index.html#metodo">Método</a></li>
+          <li><a href="programa.html">Programa</a></li>
+          <li><a href="membresia.html">Membresía</a></li>
+          <li><a href="blog/index.html">Blog</a></li>
+        </ul>
+        <a class="btn btn-primary btn-sm nav-cta" href="plan-7-dias.html" aria-current="page">Plan gratis</a>
+      </nav>
+
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menú">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="contenido">
+
+    <section class="page-hero">
+      <div class="wrap split">
+        <div class="hero-copy">
+          <h1 class="display-1">Siete días para probar que sí puedes.</h1>
+          <p class="meta"><span>Gratis</span><span>Sin tarjeta</span><span>Acceso inmediato</span></p>
+          <p class="lead">Tres sesiones de 20 minutos, un calendario para imprimir y la guía para saber cuánto esfuerzo poner. Es el mismo punto de partida que usé yo.</p>
+          <ul class="checklist">
+            <li>3 rutinas completas en video</li>
+            <li>Calendario PDF de 7 días</li>
+            <li>Escala de esfuerzo explicada</li>
+            <li>Un correo al día, sin spam</li>
+          </ul>
+          <p class="small muted">Al terminar, puedes seguir con el programa de 12 semanas o quedarte con la membresía. Tú decides.</p>
+        </div>
+
+        <div class="lead-panel">
+          <form data-lead-form data-source="plan-7-dias" novalidate>
+            <h2 class="display-3" style="margin:0 0 .3rem;">Recibe el plan</h2>
+            <p class="small muted" style="margin-bottom:1.2rem;">Acceso inmediato · te llega al correo en menos de 5 minutos.</p>
+
+            <div class="field">
+              <label for="plan-name">Nombre</label>
+              <input id="plan-name" name="name" type="text" autocomplete="given-name" placeholder="¿Cómo te llamas?" required>
+            </div>
+            <div class="field">
+              <label for="plan-email">Correo</label>
+              <input id="plan-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="tu@correo.com" required>
+            </div>
+            <div class="field">
+              <label for="plan-goal">¿Cuál es tu mayor obstáculo hoy?</label>
+              <select id="plan-goal" name="goal">
+                <option value="">Prefiero no decirlo</option>
+                <option value="tiempo">No tengo tiempo</option>
+                <option value="constancia">Empiezo y lo dejo</option>
+                <option value="energia">Me siento sin energía</option>
+                <option value="dolor">Me dan miedo las lesiones</option>
+                <option value="motivacion">Me falta motivación</option>
+              </select>
+            </div>
+
+            <label class="checkbox" for="plan-consent">
+              <input id="plan-consent" name="consent" type="checkbox" value="si" required>
+              <span>Acepto recibir el plan y correos de Club Pedal. He leído el <a href="privacidad.html">aviso de privacidad</a>.</span>
+            </label>
+
+            <div class="hp" aria-hidden="true">
+              <label for="plan-website">No rellenar</label>
+              <input id="plan-website" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+
+            <button class="btn btn-primary btn-block btn-lg" type="submit">Enviarme el plan gratis</button>
+            <p class="form-status" data-form-status role="status"></p>
+            <p class="tiny muted" style="margin-top:.8rem;text-align:center;">Sin tarjeta · sin spam · baja en un clic</p>
+          </form>
+
+          <div class="success-panel" data-lead-success hidden tabindex="-1">
+            <h2 class="display-3">Revisa tu correo, <span data-success-name>amiga</span>.</h2>
+            <p>Ahí está el plan de 7 días. Si no lo ves en unos minutos, revisa promociones y spam.</p>
+            <p class="small muted">Mientras tanto, puedes conocer cómo está estructurado el programa completo.</p>
+            <a class="btn btn-ghost btn-sm" href="programa.html">Ver el programa</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-sm section-sand">
+      <div class="wrap">
+        <div class="pillars pillars-3">
+          <article class="pillar">
+            <h3>Día 1: base</h3>
+            <p>20 minutos continuos a ritmo cómodo. Aprendes a ajustar el asiento y a respirar.</p>
+          </article>
+          <article class="pillar">
+            <h3>Día 3: intervalos</h3>
+            <p>Cuatro bloques de un minuto un poco más fuerte, con recuperación. Sin morir.</p>
+          </article>
+          <article class="pillar">
+            <h3>Día 5: tempo</h3>
+            <p>Dos bloques de cinco minutos a esfuerzo medio. Aquí empiezas a sentir el cambio.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap split">
+        <div>
+          <h2 class="display-2" style="margin:0 0 1rem;">Tres pasos y estás pedaleando.</h2>
+          <p class="lead">No necesitas comprar nada ni descargar una app. Solo una bici estática y veinte minutos.</p>
+        </div>
+        <div class="chapters" style="width:100%;">
+          <article class="chapter">
+            <h3>Déjame tu correo</h3>
+            <p>Te envío el acceso al plan y el calendario en PDF.</p>
+          </article>
+          <article class="chapter">
+            <h3>Elige tus días</h3>
+            <p>Marca tres días en la semana. Los que puedas sostener, no los que suenan heroicos.</p>
+          </article>
+          <article class="chapter">
+            <h3>Haz la primera sesión</h3>
+            <p>Veinte minutos. Si terminas y puedes hablar, la intensidad fue la correcta.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-dark">
+      <div class="wrap" style="text-align:center; max-width:760px;">
+        <h2 class="display-2" style="margin:0 0 1rem;color:var(--cream);">No vas a cambiar en una semana. Pero vas a empezar.</h2>
+        <p class="lead" style="margin-inline:auto;">El plan gratis no es una transformación milagrosa: es una prueba de que veinte minutos caben en tu vida. Lo demás se construye.</p>
+        <div class="hero-actions" style="justify-content:center;">
+          <a class="btn btn-light btn-lg" href="#contenido">Quiero mi plan</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <p class="footer-brand">club pedal</p>
+        <p class="footer-note">De 93 a 48 kilos, un hábito a la vez. Rutinas de bicicleta estática y hábitos sostenibles para empezar de cero.</p>
+        <p class="footer-disclaimer">Contenido educativo. No sustituye atención médica ni nutricional. Consulta a un profesional antes de iniciar un programa de ejercicio, especialmente si tienes una condición de salud, embarazo o lesión.</p>
+      </div>
+      <div>
+        <h3>Explorar</h3>
+        <ul>
+          <li><a href="sobre-mi.html">Mi historia</a></li>
+          <li><a href="programa.html">Programa 12 semanas</a></li>
+          <li><a href="membresia.html">Membresía</a></li>
+          <li><a href="blog/index.html">Blog</a></li>
+          <li><a href="plan-7-dias.html">Plan gratis</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Legal</h3>
+        <ul>
+          <li><a href="privacidad.html">Aviso de privacidad</a></li>
+          <li><a href="terminos.html">Términos y condiciones</a></li>
+          <li><a href="cookies.html">Política de cookies</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contacto</h3>
+        <ul>
+          <li><a href="mailto:hola@clubpedal.com">hola@clubpedal.com</a></li>
+          <li><a href="#" data-whatsapp="Hola, quiero el plan de 7 días.">WhatsApp</a></li>
+          <li><a href="https://instagram.com/" data-instagram target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://tiktok.com/" data-tiktok target="_blank" rel="noopener">TikTok</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <span>© <span data-year>2026</span> Club Pedal. Todos los derechos reservados.</span>
+      <span>Hecho con constancia.</span>
+    </div>
+  </footer>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/lead.js"></script>
+</body>
+</html>

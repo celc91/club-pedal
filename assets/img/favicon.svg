@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Club Pedal">
+  <rect width="64" height="64" rx="16" fill="#c25a35"/>
+  <g fill="none" stroke="#f6f0e6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="20" cy="43" r="8"/>
+    <circle cx="45" cy="43" r="8"/>
+    <path d="M20 43l8-15h9l8 15M28 28h9M24 28h6M37 28v15"/>
+  </g>
+</svg>
