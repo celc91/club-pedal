@@ -1,7 +1,12 @@
 # Club Pedal — esqueleto del sitio
 
+[![Sitio](https://img.shields.io/badge/sitio-celc91.github.io%2Fclub--pedal-b5532f?style=flat-square)](https://celc91.github.io/club-pedal/)
+[![Repo](https://img.shields.io/badge/repositorio-GitHub-211f1c?style=flat-square)](https://github.com/celc91/club-pedal)
+
 Sitio estático de marca personal para vender un estilo de vida y un programa de
 bicicleta estática. Basado en la historia real de 93 → 48 kg.
+
+**Demo:** <https://celc91.github.io/club-pedal/>
 
 - **Stack:** HTML + CSS + JavaScript, sin build ni dependencias.
 - **Backend previsto:** Supabase (leads, auth, compras, progreso).
